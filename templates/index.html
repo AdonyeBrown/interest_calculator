@@ -1,0 +1,25 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interest Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Interest Calculator</h1>
+
+    <!-- Include the form -->
+    {% include 'form.html' %}
+
+    {% if interest is defined %}
+    <div class="results">
+        <h2>Results</h2>
+        <p><strong>Simple Interest:</strong> £{{ "{:,.2f}".format(interest) }}</p>
+        <p><strong>Total Amount:</strong> £{{ "{:,.2f}".format(total_amount) }}</p>
+        <p><strong>Monthly Payment:</strong> £{{ "{:,.2f}".format(monthly_payment) }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
+
